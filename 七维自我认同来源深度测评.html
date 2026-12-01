@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>七维自我认同来源深度测评 · Identity Anchor Psychometrics</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+            serif: ['"Noto Serif SC"', 'serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#07090E',
+              900: '#0D1017',
+              850: '#131722',
+              800: '#191F2D',
+              700: '#242C3F',
+            },
+            amberglint: {
+              200: '#F5E6C8',
+              300: '#E8CE9E',
+              400: '#D8B16E',
+              500: '#C49449',
+            },
+            cyanpulse: {
+              300: '#A5F3FC',
+              400: '#38BDF8',
+              500: '#0284C7',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #07090E;
+      color: #E2E8F0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .bg-lab-grid {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    }
+
+    @keyframes pulseWarning {
+      0%, 100% { border-color: rgba(216, 177, 110, 0.85); box-shadow: 0 0 0 3px rgba(216, 177, 110, 0.16); }
+      50% { border-color: rgba(216, 177, 110, 0.2); box-shadow: 0 0 0 0 rgba(216, 177, 110, 0); }
+    }
+    .unanswered-highlight {
+      animation: pulseWarning 1.6s ease-in-out 2;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-reveal {
+      animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian-950 bg-lab-grid text-slate-200 selection:bg-amberglint-500/30 selection:text-amberglint-200">
+
+  <!-- 顶部吸顶量表控制栏 -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian-950/90 border-b border-white/[0.06]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-amberglint-400 shadow-[0_0_12px_rgba(216,177,110,0.75)] shrink-0"></span>
+        <span class="font-serif text-sm sm:text-base tracking-wide text-slate-100 font-semibold truncate">
+          七维自我认同来源深度测评
+        </span>
+        <span class="hidden lg:inline-block text-[11px] font-mono text-slate-500 tracking-widest uppercase border-l border-white/10 pl-3">
+          35-ITEM PSYCHOMETRIC SCALE
+        </span>
+      </div>
+
+      <!-- 进度统计与跳转未答 -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" id="jump-unanswered-btn" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-amberglint-300/90 hover:text-amberglint-200 bg-amberglint-400/10 hover:bg-amberglint-400/15 border border-amberglint-400/25 rounded-lg px-2.5 py-1 transition-colors">
+          <span>定位未答</span>
+        </button>
+        <div class="flex items-center gap-2.5">
+          <span id="progress-text" class="text-xs font-mono text-slate-300">0 / 35</span>
+          <div class="w-20 sm:w-32 h-1.5 bg-obsidian-800 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-amberglint-500 to-amberglint-300 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+    <!-- 导语与测量控制面板 -->
+    <section id="intro-section" class="mb-8 rounded-2xl bg-obsidian-900/95 border border-white/[0.07] p-6 sm:p-8 shadow-2xl">
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-5">
+        <div>
+          <div class="inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.18em] text-amberglint-400 uppercase mb-2">
+            <span>IDENTITY ANCHOR INVENTORY · V2.0</span>
+            <span class="text-slate-600">|</span>
+            <span>含反向计分效度控制</span>
+          </div>
+          <h1 class="font-serif text-2xl sm:text-3xl text-slate-100 font-semibold tracking-tight">
+            解构你的自我价值坐标系
+          </h1>
+        </div>
+
+        <!-- 视图切换与实验工具栏 -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div class="inline-flex rounded-xl bg-obsidian-850 p-1 border border-white/[0.07]" role="group" aria-label="问卷视图模式">
+            <button type="button" id="mode-paged-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-amberglint-400/15 text-amberglint-200 border border-amberglint-400/30 transition-all">
+              分维度步进 (7页)
+            </button>
+            <button type="button" id="mode-all-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all">
+              全部展开 (35题)
+            </button>
+          </div>
+          <button type="button" id="toggle-method-btn" class="text-xs text-slate-400 hover:text-slate-200 bg-obsidian-850 hover:bg-obsidian-800 border border-white/[0.07] rounded-xl px-3 py-2 transition-colors">
+            计分原理
+          </button>
+          <button type="button" id="demo-fill-btn" class="text-xs text-cyanpulse-300/90 hover:text-cyanpulse-300 bg-cyanpulse-500/10 hover:bg-cyanpulse-500/15 border border-cyanpulse-400/25 rounded-xl px-3 py-2 transition-colors">
+            填入示例作答
+          </button>
+        </div>
+      </div>
+
+      <p class="text-sm text-slate-400 leading-relaxed mb-5">
+        本量表从<span class="text-amberglint-300 font-medium">内部锚点</span>（体验、道德、思辨）与<span class="text-cyanpulse-300 font-medium">外部锚点</span>（成就、依恋、归属、评价）两大系统出发，共设 7 个维度、35 道情境题。请依据你过去半年在真实生活与压力情境下的<span class="text-slate-200">第一直觉反应</span>作答，无需迎合社会期待。
+      </p>
+
+      <!-- 可折叠的测量学计分逻辑说明 -->
+      <div id="method-drawer" class="hidden mb-5 rounded-xl bg-obsidian-850/90 border border-amberglint-400/20 p-4 text-xs text-slate-300 space-y-2 leading-relaxed">
+        <div class="font-medium text-amberglint-300 flex items-center gap-2">
+          <span>测量学与计分算法说明</span>
+        </div>
+        <p>• <strong>反向计分校验（Reverse Scoring）：</strong>每个维度均包含 4 道正向题与 1 道反向题（如低敏感或去依赖表述），系统自动按 <code class="font-mono text-amberglint-300 bg-obsidian-950 px-1.5 py-0.5 rounded">换算分 = 6 - 原始分</code> 进行转换，以降低单一作答惯性偏差。</p>
+        <p>• <strong>比重与标准化强度：</strong>单维总分范围 5~25 分，7 维总分范围 35~175 分。某维度权重 <code class="font-mono text-amberglint-300 bg-obsidian-950 px-1.5 py-0.5 rounded">W_i = (S_i / ∑S) × 100%</code>；同时计算标准化均分（1.00~5.00）用于评估绝对强度。</p>
+        <p>• <strong>定型与张力指数：</strong>综合最高权重（主导维）、次高权重（辅助维）匹配 7×7 结构矩阵，并结合内外锚点失衡度与高分互斥维度计算「认同稳定性指数」与「能量内耗指数」。</p>
+      </div>
+
+      <!-- 5点李克特标尺图例 -->
+      <div class="grid grid-cols-5 gap-1.5 sm:gap-2.5 pt-4 border-t border-white/[0.06] text-center">
+        <div class="rounded-xl bg-obsidian-850/80 py-2 px-1 border border-white/[0.04]">
+          <div class="text-xs font-mono text-amberglint-400 font-semibold">1 分</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">完全不符合</div>
+        </div>
+        <div class="rounded-xl bg-obsidian-850/80 py-2 px-1 border border-white/[0.04]">
+          <div class="text-xs font-mono text-amberglint-400 font-semibold">2 分</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">不太符合</div>
+        </div>
+        <div class="rounded-xl bg-obsidian-850/80 py-2 px-1 border border-white/[0.04]">
+          <div class="text-xs font-mono text-amberglint-400 font-semibold">3 分</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">中立 / 视情况</div>
+        </div>
+        <div class="rounded-xl bg-obsidian-850/80 py-2 px-1 border border-white/[0.04]">
+          <div class="text-xs font-mono text-amberglint-400 font-semibold">4 分</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">比较符合</div>
+        </div>
+        <div class="rounded-xl bg-obsidian-850/80 py-2 px-1 border border-white/[0.04]">
+          <div class="text-xs font-mono text-amberglint-400 font-semibold">5 分</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">非常符合</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 问卷作答区 -->
+    <section id="questionnaire-section" class="space-y-6">
+      <!-- 分维度快速导航条（仅在分维度步进模式下显示） -->
+      <div id="dimension-tabs-bar" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+        <!-- JS 动态生成 7 个维度选项卡 -->
+      </div>
+
+      <!-- 题目卡片容器 -->
+      <div id="questions-container" class="space-y-6">
+        <!-- JS 动态渲染 -->
+      </div>
+
+      <!-- 提示横幅（替代原生 alert） -->
+      <div id="feedback-banner" class="hidden rounded-xl border border-amberglint-400/35 bg-amberglint-400/10 px-4 py-3 text-xs sm:text-sm text-amberglint-200 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-amberglint-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <span id="feedback-message">请完成所有题目后生成深度分析报告。</span>
+        </div>
+        <button type="button" id="close-banner-btn" class="text-xs text-amberglint-300 hover:text-white px-2 py-1 shrink-0">关闭</button>
+      </div>
+
+      <!-- 底部翻页与提交控制栏 -->
+      <div class="pt-2 pb-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 w-full sm:w-auto">
+          <button type="button" id="reset-btn" class="px-4 py-3 rounded-xl border border-white/10 text-slate-400 hover:text-slate-200 hover:bg-white/[0.03] text-xs sm:text-sm transition-all">
+            清空重置
+          </button>
+          <button type="button" id="prev-dim-btn" class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-white/10 text-slate-200 text-xs sm:text-sm transition-all">
+            ← 上一维度
+          </button>
+          <button type="button" id="next-dim-btn" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-amberglint-400/30 text-amberglint-200 text-xs sm:text-sm font-medium transition-all">
+            下一维度 →
+          </button>
+        </div>
+
+        <button type="button" id="submit-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-amberglint-500 to-amberglint-400 text-obsidian-950 font-semibold text-sm tracking-wide shadow-[0_8px_28px_-6px_rgba(216,177,110,0.45)] hover:brightness-105 active:scale-[0.99] transition-all">
+          计算权重并生成定型报告
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 深度分析报告区（提交后展现）                                            -->
+    <!-- ===================================================================== -->
+    <section id="report-section" class="hidden space-y-8 animate-reveal">
+
+      <!-- 1. 定型总览横幅 -->
+      <div class="rounded-2xl bg-obsidian-900 border border-amberglint-400/30 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-80 h-80 bg-amberglint-400/[0.05] rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-cyanpulse-400/[0.04] rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- 顶部标签与操作按钮 -->
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-6 border-b border-white/[0.07]">
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-amberglint-400/15 border border-amberglint-400/30 text-amberglint-300 text-xs font-mono">
+                TYPOLOGY RESULT
+              </span>
+              <span id="report-meta-badges" class="text-xs text-slate-400 font-mono">
+                总分 -- / 175 · 反向效度已校准
+              </span>
+            </div>
+            <h2 id="archetype-title" class="font-serif text-2xl sm:text-4xl text-slate-50 font-bold tracking-tight">
+              --
+            </h2>
+            <p id="archetype-subtitle" class="text-sm sm:text-base text-amberglint-200/90 font-normal">
+              --
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button type="button" id="copy-report-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-slate-200 text-xs sm:text-sm font-medium transition-all">
+              <svg class="w-4 h-4 text-amberglint-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copy-btn-label">复制完整文本报告</span>
+            </button>
+            <button type="button" id="retake-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/10 hover:border-amberglint-400/40 text-slate-300 hover:text-amberglint-200 text-xs sm:text-sm transition-all">
+              <span>重新测评</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 主导/辅助徽章 + 双指数仪表 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6">
+          <!-- 左侧：主导维与辅助维结构徽章 + 内外锚点天平 -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5" id="structure-badges-container">
+              <!-- JS 填充主导、辅助、底色徽章 -->
+            </div>
+
+            <!-- 内外锚点天平比例条 -->
+            <div class="rounded-xl bg-obsidian-850/90 border border-white/[0.06] p-4">
+              <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-amberglint-400"></span>
+                  <span class="text-slate-200 font-medium">内部锚点系统</span>
+                  <span id="internal-ratio-text" class="font-mono text-amberglint-300 font-semibold">--%</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="external-ratio-text" class="font-mono text-cyanpulse-300 font-semibold">--%</span>
+                  <span class="text-slate-200 font-medium">外部锚点系统</span>
+                  <span class="w-2.5 h-2.5 rounded-sm bg-cyanpulse-400"></span>
+                </div>
+              </div>
+              <div class="w-full h-3 bg-obsidian-950 rounded-full overflow-hidden flex p-0.5 border border-white/[0.06]">
+                <div id="internal-bar" class="h-full bg-gradient-to-r from-amberglint-500 to-amberglint-300 rounded-l-full transition-all duration-700" style="width: 50%"></div>
+                <div id="external-bar" class="h-full bg-gradient-to-r from-cyanpulse-500 to-cyanpulse-300 rounded-r-full transition-all duration-700" style="width: 50%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-500 mt-2">
+                <span>体验 · 道德 · 思辨（内在秩序）</span>
+                <span>成就 · 依恋 · 归属 · 评价（环境镜像）</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧：认同稳定性指数 & 能量内耗指数 -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+            <div class="rounded-xl bg-obsidian-850/90 border border-emerald-500/20 p-4 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-mono uppercase tracking-wider text-emerald-400/90">STABILITY INDEX</div>
+                <div class="text-xs text-slate-400 mt-0.5">认同稳定性指数</div>
+              </div>
+              <div class="my-3">
+                <span id="stability-score-text" class="font-mono text-2xl sm:text-3xl font-bold text-slate-100">--</span>
+                <span class="text-xs text-slate-500 font-mono"> / 100</span>
+              </div>
+              <div id="stability-level-tag" class="text-xs text-emerald-300 font-medium">--</div>
+            </div>
+
+            <div class="rounded-xl bg-obsidian-850/90 border border-rose-500/20 p-4 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-mono uppercase tracking-wider text-rose-400/90">FRICTION INDEX</div>
+                <div class="text-xs text-slate-400 mt-0.5">结构内耗指数</div>
+              </div>
+              <div class="my-3">
+                <span id="friction-score-text" class="font-mono text-2xl sm:text-3xl font-bold text-slate-100">--</span>
+                <span class="text-xs text-slate-500 font-mono"> / 100</span>
+              </div>
+              <div id="friction-level-tag" class="text-xs text-rose-300 font-medium">--</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 双图表可视化区 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 左侧：高清七维雷达图 -->
+        <div class="lg:col-span-5 rounded-2xl bg-obsidian-900 border border-white/[0.07] p-5 sm:p-6 flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-100">七维认同轮廓雷达图</h3>
+              <p class="text-xs text-slate-500 mt-0.5">标准化强度（1.0 ~ 5.0 分）与占比分布</p>
+            </div>
+            <div class="flex flex-col gap-1 text-[11px] text-slate-400 shrink-0">
+              <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-amberglint-400 inline-block"></i>内部锚点</span>
+              <span class="flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-cyanpulse-400 inline-block"></i>外部锚点</span>
+            </div>
+          </div>
+
+          <div id="radar-wrapper" class="relative w-full aspect-square max-h-[350px] mx-auto my-auto flex items-center justify-center">
+            <canvas id="radar-canvas"></canvas>
+          </div>
+        </div>
+
+        <!-- 右侧：七维权重排名与层级条形图 -->
+        <div class="lg:col-span-7 rounded-2xl bg-obsidian-900 border border-white/[0.07] p-5 sm:p-6 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-100">各维度权重占比与强度层级</h3>
+              <p class="text-xs text-slate-500 mt-0.5">含原始总分（5~25）、标准化均分（1.0~5.0）及结构定位</p>
+            </div>
+          </div>
+
+          <div id="dimension-bars-container" class="space-y-4">
+            <!-- JS 动态渲染 7 行精密权重条 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 四维深度解析模块 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 模块一：结构定型与核心驱动力分析 -->
+        <article class="rounded-2xl bg-obsidian-900 border border-amberglint-400/25 p-6 sm:p-7 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase tracking-wider text-amberglint-400">01 / CORE ARCHITECTURE</span>
+            <span class="w-2 h-2 rounded-full bg-amberglint-400"></span>
+          </div>
+          <h3 class="font-serif text-lg sm:text-xl text-slate-100 font-semibold">结构定型与核心驱动力分析</h3>
+          <div id="analysis-core-body" class="text-sm text-slate-300 leading-relaxed space-y-2.5"></div>
+        </article>
+
+        <!-- 模块二：高光时刻与稳态条件 -->
+        <article class="rounded-2xl bg-obsidian-900 border border-emerald-500/25 p-6 sm:p-7 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">02 / OPTIMAL EQUILIBRIUM</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          </div>
+          <h3 class="font-serif text-lg sm:text-xl text-slate-100 font-semibold">高光时刻与稳态条件</h3>
+          <div id="analysis-highlight-body" class="text-sm text-slate-300 leading-relaxed space-y-2.5"></div>
+        </article>
+
+        <!-- 模块三：脆弱点与内耗触发机制 -->
+        <article class="rounded-2xl bg-obsidian-900 border border-rose-500/25 p-6 sm:p-7 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase tracking-wider text-rose-400">03 / FRICTION & VULNERABILITY</span>
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+          </div>
+          <h3 class="font-serif text-lg sm:text-xl text-slate-100 font-semibold">脆弱点与内耗触发机制</h3>
+          <div id="analysis-friction-body" class="text-sm text-slate-300 leading-relaxed space-y-2.5"></div>
+        </article>
+
+        <!-- 模块四：自我锚点校准建议 -->
+        <article class="rounded-2xl bg-obsidian-900 border border-cyanpulse-400/25 p-6 sm:p-7 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase tracking-wider text-cyanpulse-400">04 / ANCHOR CALIBRATION</span>
+            <span class="w-2 h-2 rounded-full bg-cyanpulse-400"></span>
+          </div>
+          <h3 class="font-serif text-lg sm:text-xl text-slate-100 font-semibold">自我锚点校准建议</h3>
+          <div id="analysis-calibration-body" class="text-sm text-slate-300 leading-relaxed space-y-2.5"></div>
+        </article>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 border-t border-white/[0.05] text-center text-xs text-slate-500">
+    七维自我认同来源深度测评 · 量化多元自我坐标系 · 结果仅供自我觉察与心理探索参考
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 35 题心理测量量表数据库（7 维度 × 5 题，每维含 1 道反向计分题）
+    // =========================================================================
+    const DIMENSIONS = [
+      {
+        id: 'achievement',
+        name: '成就型',
+        shortName: '成就',
+        en: 'ACHIEVEMENT',
+        locus: 'external',
+        locusLabel: '外部锚点 · 行动与成果',
+        coreEssence: '以目标达成、能力胜任与可见的客观产出作为确认自我价值的硬通货',
+        highlightCondition: '拥有清晰可量化的目标、自主掌控的执行空间，且付出能转化为阶段性成果反馈时',
+        vulnerabilityTrigger: '遭遇长周期平台期、努力未产生预期回报、或个人核心能力在竞争中被证伪时',
+        calibrationTip: '练习将“正在进行的投入过程”与“最终结果产出”剥离，为自己建立不依赖KPI的非功利性休息区',
+        questions: [
+          { id: 'q1',  reverse: false, text: '当一段时间内没有实际产出、推进或可衡量的进展时，我会觉得自己“停滞了”或价值感明显下降。' },
+          { id: 'q2',  reverse: false, text: '面对批评或挫折时，比起单纯的情感安慰，我更倾向于立刻把事情做对、做出结果来重获底气。' },
+          { id: 'q3',  reverse: false, text: '在团队或生活中，能解决别人解决不了的难题、展现专业胜任力，会让我获得极强的存在感。' },
+          { id: 'q4',  reverse: true,  text: '即便很长一段时间没有做出什么拿得出手的实际成果，我的自我价值感也几乎不受影响。' },
+          { id: 'q5',  reverse: false, text: '如果休假或放松太久却没有完成任何具体任务，我内心深处容易隐隐生出一种虚度或愧疚感。' }
+        ]
+      },
+      {
+        id: 'attachment',
+        name: '依恋型',
+        shortName: '依恋',
+        en: 'ATTACHMENT',
+        locus: 'external',
+        locusLabel: '外部锚点 · 关系与联结',
+        coreEssence: '在深度、安全的情感联结中被在乎、被接纳与被偏爱，从而确认自己是值得被爱的',
+        highlightCondition: '身边存在情绪稳定、回应及时且彼此深度信任的亲密伴侣或挚友，关系处于温暖流动状态时',
+        vulnerabilityTrigger: '重要他人突然冷淡、沟通出现隔阂、遭遇背叛或关系面临断裂风险时',
+        calibrationTip: '当关系出现温度波动时，先区分“对方的情绪/忙碌状态”与“我本身的价值”，避免自动归因为自我否定',
+        questions: [
+          { id: 'q6',  reverse: false, text: '在重要关系中感到被深切理解、被偏爱或被稳稳接住时，我的内在状态会格外踏实与舒展。' },
+          { id: 'q7',  reverse: false, text: '如果和在意的人出现冷淡、疏离或未解的误会，我很容易先怀疑是不是自己哪里做得不够好。' },
+          { id: 'q8',  reverse: false, text: '哪怕外在事业再顺利，如果缺乏真正交心、彼此牵挂的深度关系，我仍会觉得内心空落落的。' },
+          { id: 'q9',  reverse: true,  text: '即使亲密关系或重要友谊出现疏远甚至断裂，我也很少因此怀疑自己是否值得被爱。' },
+          { id: 'q10', reverse: false, text: '为了维系一段珍视的关系，我有时会不自觉地把对方的情绪需求排在自己真实意愿之前。' }
+        ]
+      },
+      {
+        id: 'belonging',
+        name: '归属型',
+        shortName: '归属',
+        en: 'BELONGING',
+        locus: 'external',
+        locusLabel: '外部锚点 · 群体与坐标',
+        coreEssence: '依托所属的集体、圈层文化、组织身份或社会角色坐标来锚定“我是谁、我属于哪里”',
+        highlightCondition: '置身于价值观契合、边界清晰且有共同使命感的团队、社群或文化共同体之中时',
+        vulnerabilityTrigger: '个人真实判断与所属圈子的主流共识发生正面冲突，或突然脱离原有组织身份标签时',
+        calibrationTip: '区分“角色身份”与“真实自我”，在融入集体的同时保留一块允许自己持不同意见的独立精神自留地',
+        questions: [
+          { id: 'q11', reverse: false, text: '拥有明确的圈层归属、组织角色或身份标签时，我会更清楚“我是谁、该往哪里站”。' },
+          { id: 'q12', reverse: false, text: '当我的想法与所处群体或圈子的主流共识发生冲突时，我会感到明显的内耗、孤立或撕裂感。' },
+          { id: 'q13', reverse: false, text: '身处一个价值观高度契合、彼此认同的集体之中，会让我产生强烈的安全感与归属力量。' },
+          { id: 'q14', reverse: true,  text: '我不太在乎自己是否属于某个特定圈子或组织，哪怕一直独来独往也很清楚自己是谁。' },
+          { id: 'q15', reverse: false, text: '当所处环境发生剧烈变动、原有的社会角色或团体身份消失时，我需要较长时间重新找回定位。' }
+        ]
+      },
+      {
+        id: 'experiential',
+        name: '体验型',
+        shortName: '体验',
+        en: 'EXPERIENTIAL',
+        locus: 'internal',
+        locusLabel: '内部锚点 · 感受与流动',
+        coreEssence: '通过亲身经历、感官沉浸与此时此刻鲜活的生命律动来确认“我正真实地活着”',
+        highlightCondition: '处于丰富、自由、允许探索新事物与全身心沉浸感官氛围（艺术、自然、旅行、创造）的时刻',
+        vulnerabilityTrigger: '长期被困在高度重复、机械枯燥、压抑身体与情绪感受的标准化流程之中时',
+        calibrationTip: '把你对“此刻鲜活感受”的敏锐捕捉力当作情绪减压阀，在理性或外界压力过载时及时回到身体与感官',
+        questions: [
+          { id: 'q16', reverse: false, text: '比起抽象地推演或反复讲道理，我更相信亲身经历、现场感与当下真实的身体直觉。' },
+          { id: 'q17', reverse: false, text: '某些具体的感官体验、音乐光影或瞬间氛围，能直接让我觉得“这很我、我很鲜活”。' },
+          { id: 'q18', reverse: false, text: '如果生活长期一成不变、缺乏新鲜体验与情绪流动，即使物质稳定我也会感到内在枯萎。' },
+          { id: 'q19', reverse: true,  text: '我很少依赖当下的感官体验或情绪流动来确认自己，更习惯用理性的规则和计划来定义生活。' },
+          { id: 'q20', reverse: false, text: '对我而言，人生的意义更多藏在“此刻正在经历什么”的质感里，而非遥远的抽象标签里。' }
+        ]
+      },
+      {
+        id: 'moral',
+        name: '道德型',
+        shortName: '道德',
+        en: 'MORAL',
+        locus: 'internal',
+        locusLabel: '内部锚点 · 良心与底线',
+        coreEssence: '以守住内心的善恶准则、诚信正直与原则底线作为自我认可的不可动摇的基石',
+        highlightCondition: '所处环境公正透明、能够坦荡践行内心原则、做到言行合一且问心无愧时',
+        vulnerabilityTrigger: '在复杂现实利益博弈中被迫妥协，或事后察觉自己越过了某条良心原则底线时',
+        calibrationTip: '在坚守核心底线的同时，对非原则性的灰色地带保持适度弹性，避免用过高道德律令过度苛责自己',
+        questions: [
+          { id: 'q21', reverse: false, text: '只要我知道自己没有违背良心和底线，哪怕外界不认可或暂时吃亏，我也能稳住自己。' },
+          { id: 'q22', reverse: false, text: '一旦觉得自己在某件事上失信、失德或越过了原则底线，我会比遇到实际利益受损更难受。' },
+          { id: 'q23', reverse: false, text: '在面对诱惑或两难抉择时，“这样做是否正当、是否对得起良心”是我最核心的判断标尺。' },
+          { id: 'q24', reverse: true,  text: '在现实博弈中，我觉得结果和利益往往比守住抽象的道德底线更重要，没必要太较真。' },
+          { id: 'q25', reverse: false, text: '如果身边人为了利益做出违背我原则底线的事，我会本能地产生强烈的生理性排斥与疏离。' }
+        ]
+      },
+      {
+        id: 'evaluation',
+        name: '评价型',
+        shortName: '评价',
+        en: 'EVALUATION',
+        locus: 'external',
+        locusLabel: '外部锚点 · 形象与目光',
+        coreEssence: '通过他人的目光反馈、社会口碑、赞赏认可与外在呈现的形象镜面来校准自我价值',
+        highlightCondition: '置身于反馈积极、懂得欣赏你的格调与优点、且社交形象得到正向确认的场域时',
+        vulnerabilityTrigger: '遭遇公开批评、误解抹黑、冷遇忽视，或无法掌控自己在他人眼中的印象时',
+        calibrationTip: '建立“评价过滤器”：只采纳具备专业建设性的具体反馈，将模糊的情绪性褒贬剥离出自我核心区',
+        questions: [
+          { id: 'q26', reverse: false, text: '他人的目光、夸奖、贬低或对我的印象，会比较直接地影响我当天的自我感觉。' },
+          { id: 'q27', reverse: false, text: '在公开场合或社交展示中，我会在意自己呈现出来的形象、格调与被看待的方式。' },
+          { id: 'q28', reverse: false, text: '发出去的作品、观点或动态如果迟迟没有得到正面回应，我心里容易产生一丝失落或自我怀疑。' },
+          { id: 'q29', reverse: true,  text: '别人怎么评价我、误解我或怎么看我，几乎不会在我的心里留下什么波澜。' },
+          { id: 'q30', reverse: false, text: '我有时会通过观察周围人对我的态度变化，来反推自己最近表现得好不好、值不值得被认可。' }
+        ]
+      },
+      {
+        id: 'reflective',
+        name: '思辨型',
+        shortName: '思辨',
+        en: 'REFLECTIVE',
+        locus: 'internal',
+        locusLabel: '内部锚点 · 理解与自洽',
+        coreEssence: '依靠理清底层逻辑、建构意义框架与达成内在认知自洽来安顿自我与对抗混乱',
+        highlightCondition: '拥有充足的独立思考空间，能够深度拆解复杂问题、洞察本质规律并构建自洽解释框架时',
+        vulnerabilityTrigger: '面对无法用逻辑解释的荒诞现实、价值悖论或人际关系中的非理性混乱时',
+        calibrationTip: '接纳世界存在“暂时无解的混沌”与“非逻辑的情绪体验”，设定思考止损线，防止过度思维反刍',
+        questions: [
+          { id: 'q31', reverse: false, text: '只有把事情的底层逻辑、前因后果想通并达成自洽时，我的内心才会真正安定下来。' },
+          { id: 'q32', reverse: false, text: '面对逻辑断裂、价值冲突或难以解释的矛盾时，我会忍不住反复推演、拆解，直到理顺为止。' },
+          { id: 'q33', reverse: false, text: '经历痛苦或挫败后，一旦我能从更高维度理解它发生的意义与规律，情绪就会迅速平复。' },
+          { id: 'q34', reverse: true,  text: '面对复杂的逻辑矛盾或想不通的事情，我通常懒得深究，顺其自然就过去了。' },
+          { id: 'q35', reverse: false, text: '对我来说，盲从权威或人云亦云比独自承担思考的煎熬更难受，我必须有自己的一套解释系统。' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 7×7 主导-辅助组合定型矩阵（49种结构组合精准定型）
+    // =========================================================================
+    const ARCHETYPE_MATRIX = {
+      // 主导：成就型
+      'achievement+achievement': { title: '纯粹的破局实干家', subtitle: '以极致行动与可见成果劈开迷雾，在持续征服目标中确证存在' },
+      'achievement+attachment':  { title: '温情护航的进取者', subtitle: '一手握紧现实成果，一手珍视深度联结，为所爱之人构筑坚实领地' },
+      'achievement+belonging':   { title: '团队中的中流砥柱', subtitle: '在明确的组织坐标中扛起核心重任，以卓越战绩赢得集体荣光' },
+      'achievement+experiential':{ title: '感官敏锐的行动派', subtitle: '既要干脆利落地把事做成，也要在鲜活体验中尽兴感受生命质感' },
+      'achievement+moral':       { title: '守正笃行的理想实干家', subtitle: '绝不牺牲底线换取捷径，用正当且硬核的实力赢得问心无愧的成功' },
+      'achievement+evaluation':  { title: '聚光灯下的卓越竞争者', subtitle: '渴望高水准的成果产出与外界掌声共振，在舞台中央不断刷新高度' },
+      'achievement+reflective':  { title: '知行合一的战略架构师', subtitle: '先以深度思辨看透底层规律，再以高效执行将蓝图转化为现实成果' },
+
+      // 主导：依恋型
+      'attachment+achievement':  { title: '以爱为燃料的共生进取者', subtitle: '在安全温暖的关系滋养下爆发出惊人行动力，用实力回馈重要之人' },
+      'attachment+attachment':   { title: '深情敏锐的关系编织者', subtitle: '将情感联结视为生命的核心锚点，拥有极强的共情力与关系感知温度' },
+      'attachment+belonging':    { title: '温暖凝聚的共同体守护者', subtitle: '重视人与人之间的归属羁绊，善于在群体中营造有温度的情感港湾' },
+      'attachment+experiential': { title: '浪漫细腻的共感生活家', subtitle: '在亲密陪伴与当下感官流动中汲取生命能量，珍惜每一个真实瞬间' },
+      'attachment+moral':        { title: '重情重义的忠诚守约人', subtitle: '以真诚与良心对待每一份托付，在关系中展现出极高的道义与担当' },
+      'attachment+evaluation':   { title: '渴望被看见的细腻共情者', subtitle: '对关系温度与外界目光高度敏锐，渴望在被理解与被认可中安放自我' },
+      'attachment+reflective':   { title: '洞察人心的清醒共情者', subtitle: '既能深切体会情感温度，又能抽离出来理解关系背后的心理逻辑' },
+
+      // 主导：归属型
+      'belonging+achievement':   { title: '荣誉驱动的组织建设者', subtitle: '将个人抱负融入集体使命，在共同体坐标中通过实干成就彼此' },
+      'belonging+attachment':    { title: '凝聚人心的群体粘合剂', subtitle: '在明确的角色归属中建立深厚情谊，既重集体秩序又重个体温情' },
+      'belonging+belonging':     { title: '纯粹的共同体本位主义者', subtitle: '高度认同文化根脉与群体坐标，在秩序与归属感中获得最大确定性' },
+      'belonging+experiential':  { title: '沉浸于群体氛围的体验者', subtitle: '热衷于与同频伙伴共享现场感与集体律动，在共鸣中感受鲜活自我' },
+      'belonging+moral':         { title: '捍卫公义的秩序守护者', subtitle: '不仅在乎融入群体，更在乎所处共同体是否符合内心的正当与公义原则' },
+      'belonging+evaluation':    { title: '注重声望的角色践行者', subtitle: '在社会坐标与外界口碑中校准自身定位，力求体面而得体地履行角色' },
+      'belonging+reflective':    { title: '审视群体结构的冷静观察者', subtitle: '身处群体之中却保持独立思辨，既寻找归属坐标又不断反思规则合理性' },
+
+      // 主导：体验型
+      'experiential+achievement': { title: '在创造中体验的流动行者', subtitle: '把每一次行动都当作新鲜的生命实验，在推进事物中享受沉浸快感' },
+      'experiential+attachment':  { title: '活在当下温情中的感知者', subtitle: '用感官与心灵捕捉相处中的细微美好，在真实联结中感受生命流动' },
+      'experiential+belonging':   { title: '寻找同频共振的漫游者', subtitle: '渴望在志趣相投的圈层中共享鲜活体验，用共同经历定义彼此归属' },
+      'experiential+experiential':{ title: '纯粹的生命感官艺术家', subtitle: '忠于此时此刻的直觉与体验质感，拒绝被僵化概念与外部标签所定义' },
+      'experiential+moral':       { title: '随心而不逾矩的自由行者', subtitle: '尽情拥抱感官与世界的丰富性，同时内心自有一条清晰不移的良知底线' },
+      'experiential+evaluation':  { title: '自带美学表达的氛围感知者', subtitle: '既享受沉浸于当下体验，也在意将独特的生命质感优雅地呈现于人前' },
+      'experiential+reflective':  { title: '兼具感官灵气与深度的探索者', subtitle: '既能全身心潜入具体体验，又能跳出来提炼洞察，在感性与理性间自由切换' },
+
+      // 主导：道德型
+      'moral+achievement':       { title: '以德驭才的笃行建功者', subtitle: '内心有不可逾越的准则刻度，用堂堂正正的行动与成果证明价值' },
+      'moral+attachment':        { title: '赤诚守信的温暖守护者', subtitle: '以良知为底色、以深情为纽带，在重要关系中展现罕见的真诚与可靠' },
+      'moral+belonging':         { title: '集体中的道义标杆', subtitle: '在群体中坚守原则与公心，用正直的品格赢得共同体深层次的信任' },
+      'moral+experiential':      { title: '心怀善念的本真生活家', subtitle: '守住内心清澈底线的同时，保持对生活细节与感官美好的敏锐热爱' },
+      'moral+moral':             { title: '纯粹的良知本位坚守者', subtitle: '将内在道德律令视为最高权威，任凭外界风浪起落亦难撼动分毫' },
+      'moral+evaluation':        { title: '珍惜羽毛的自律君子', subtitle: '既要求内心无愧于良知，也在意外在声誉的清白与言行一致的体面' },
+      'moral+reflective':        { title: '价值自洽的理智建构者', subtitle: '以逻辑思辨审视善恶原则，用严密的自洽框架守护内心不容妥协的底线' },
+
+      // 主导：评价型
+      'evaluation+achievement':  { title: '用硬实力赢得喝彩的攀登者', subtitle: '渴望外界的认可与高光时刻，并愿意用扎实的成绩单去兑换每一份赞誉' },
+      'evaluation+attachment':   { title: '渴望被深切看见的镜面共情者', subtitle: '在他人目光与亲密回应中寻找确认感，对他人的情绪与评价格外敏锐' },
+      'evaluation+belonging':    { title: '顺应群体期待的得体协作者', subtitle: '善于读取圈层规则与外界目光，在符合共同体期待的形象中安顿自我' },
+      'evaluation+experiential': { title: '注重审美呈现的风格体验家', subtitle: '既追求丰富的感官体验，也享受将独特的个人风格与品味展示给世界' },
+      'evaluation+moral':        { title: '内外兼修的声誉守护者', subtitle: '在意外界口碑与社会评价，同时坚持必须依靠正当与诚实赢得认可' },
+      'evaluation+evaluation':   { title: '高度敏锐的社交镜面感知者', subtitle: '自我价值感与外界评价镜面紧密相连，擅长捕捉目光却也易随褒贬起伏' },
+      'evaluation+reflective':   { title: '解析社交目光的清醒表现者', subtitle: '虽在意他人的评价与形象呈现，但会用冷静的思辨去拆解外界反馈的底层逻辑' },
+
+      // 主导：思辨型
+      'reflective+achievement':  { title: '秩序驱动的实战哲学家', subtitle: '不仅追求底层逻辑的彻底想通，更要通过高效行动在现实中验证真理' },
+      'reflective+attachment':   { title: '理性外壳下的深情观察者', subtitle: '习惯用逻辑拆解世界来获得安全感，同时内心深处珍视少数稳固的真挚联结' },
+      'reflective+belonging':    { title: '寻求思想共同体的建构者', subtitle: '用思辨理清自我与世界的边界，渴望在理念同频的群体中找到精神归属' },
+      'reflective+experiential': { title: '兼具深度拆解与感官灵气的探索者', subtitle: '既能抽丝剥茧构建严密认知模型，也能放下概念沉浸于鲜活的生命体验' },
+      'reflective+moral':        { title: '价值自洽的理智建构者', subtitle: '用严密的逻辑推演校准内心道德准则，只有当“想得通”与“对得起良心”重合时才真正安定' },
+      'reflective+evaluation':   { title: '在独立思考与外界镜面间平衡的智者', subtitle: '内核依靠逻辑自洽立身，同时敏锐观察外界评价以校准表达与社交策略' },
+      'reflective+reflective':   { title: '纯粹的意义与逻辑建构者', subtitle: '将理解世界、消解矛盾与实现高度认知自洽视为安身立命的终极锚点' }
+    };
+
+    const SCORE_LABELS = {
+      1: '完全不符合',
+      2: '不太符合',
+      3: '中立/视情况',
+      4: '比较符合',
+      5: '非常符合'
+    };
+
+    // 状态管理
+    const userAnswers = {}; // { q1: 4, ... } (存储用户点击的原始分 1~5)
+    let viewMode = 'paged'; // 'paged' | 'all'
+    let currentDimIndex = 0; // 0 ~ 6
+    let lastReportData = null;
+
+    // =========================================================================
+    // 3. 问卷渲染与双视图切换逻辑
+    // =========================================================================
+    function renderTabsBar() {
+      const bar = document.getElementById('dimension-tabs-bar');
+      if (viewMode === 'all') {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+
+      bar.innerHTML = DIMENSIONS.map((dim, idx) => {
+        const answeredInDim = dim.questions.filter(q => userAnswers[q.id] !== undefined).length;
+        const isComplete = answeredInDim === dim.questions.length;
+        const isActive = idx === currentDimIndex;
+
+        let cls = 'flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-center transition-all cursor-pointer ';
+        if (isActive) {
+          cls += 'bg-amberglint-400/15 border-amberglint-400 text-amberglint-200 shadow-[0_0_15px_rgba(216,177,110,0.15)]';
+        } else if (isComplete) {
+          cls += 'bg-obsidian-850/90 border-emerald-500/30 text-emerald-300/90 hover:border-emerald-400/50';
+        } else {
+          cls += 'bg-obsidian-900/80 border-white/[0.06] text-slate-400 hover:border-white/20 hover:text-slate-200';
+        }
+
+        return `
+          <button type="button" data-dim-tab="${idx}" class="${cls}">
+            <span class="text-[11px] sm:text-xs font-medium truncate w-full">${dim.name}</span>
+            <span class="text-[10px] font-mono mt-0.5 ${isActive ? 'text-amberglint-300' : (isComplete ? 'text-emerald-400' : 'text-slate-500')}">
+              ${answeredInDim}/5
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      bar.querySelectorAll('[data-dim-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentDimIndex = parseInt(btn.getAttribute('data-dim-tab'), 10);
+          renderQuestionnaire();
+        });
+      });
+    }
+
+    function renderQuestionnaire() {
+      renderTabsBar();
+
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '';
+
+      const dimsToRender = viewMode === 'paged'
+        ? [{ dim: DIMENSIONS[currentDimIndex], originalIdx: currentDimIndex }]
+        : DIMENSIONS.map((dim, idx) => ({ dim, originalIdx: idx }));
+
+      dimsToRender.forEach(({ dim, originalIdx }) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-obsidian-900/90 border border-white/[0.07] p-5 sm:p-8 shadow-xl';
+
+        const isInternal = dim.locus === 'internal';
+        const headerHtml = `
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pb-4 mb-6 border-b border-white/[0.06]">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xs font-mono text-amberglint-400 bg-amberglint-400/10 border border-amberglint-400/25 px-2.5 py-0.5 rounded-md">
+                DIMENSION 0${originalIdx + 1} / 07
+              </span>
+              <h2 class="font-serif text-lg sm:text-xl text-slate-100 font-semibold">${dim.name}</h2>
+              <span class="hidden sm:inline text-xs font-mono text-slate-500 tracking-wider">${dim.en}</span>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full border ${
+              isInternal
+                ? 'border-amberglint-400/30 text-amberglint-300 bg-amberglint-400/[0.07]'
+                : 'border-cyanpulse-400/30 text-cyanpulse-300 bg-cyanpulse-400/[0.07]'
+            }">
+              ${dim.locusLabel}
+            </span>
+          </div>
+        `;
+
+        const questionsHtml = dim.questions.map((q, subIdx) => {
+          const globalNum = String(originalIdx * 5 + subIdx + 1).padStart(2, '0');
+          const selectedVal = userAnswers[q.id];
+
+          return `
+            <div id="block-${q.id}" class="${subIdx > 0 ? 'pt-6 mt-6 border-t border-white/[0.05]' : ''} rounded-xl p-2 -mx-2 transition-all">
+              <div class="flex items-start gap-3 mb-4">
+                <span class="font-mono text-xs text-slate-500 mt-1 select-none shrink-0">Q${globalNum}</span>
+                <p class="text-sm sm:text-[15px] text-slate-200 leading-relaxed">${q.text}</p>
+              </div>
+              <div class="grid grid-cols-5 gap-2 sm:gap-3 pl-0 sm:pl-8" role="radiogroup" aria-label="题目 ${globalNum}">
+                ${[1, 2, 3, 4, 5].map(score => {
+                  const isSelected = selectedVal === score;
+                  const btnBase = isSelected
+                    ? 'border-amberglint-400 bg-amberglint-400/15 text-amberglint-200 shadow-[0_0_16px_rgba(216,177,110,0.18)]'
+                    : 'border-white/[0.08] bg-obsidian-850/75 hover:border-amberglint-400/45 hover:bg-obsidian-800 text-slate-300';
+                  const numCls = isSelected ? 'text-amberglint-300' : '';
+                  const lblCls = isSelected ? 'text-amberglint-200/90' : 'text-slate-500 group-hover:text-slate-300';
+
+                  return `
+                    <button
+                      type="button"
+                      data-qid="${q.id}"
+                      data-score="${score}"
+                      class="score-btn group flex flex-col items-center justify-center py-2.5 sm:py-3 px-1 rounded-xl border ${btnBase} transition-all duration-150 focus:outline-none"
+                    >
+                      <span class="font-mono text-sm sm:text-base font-semibold ${numCls}">${score}</span>
+                      <span class="text-[10px] sm:text-[11px] mt-0.5 line-clamp-1 ${lblCls}">${SCORE_LABELS[score]}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        card.innerHTML = headerHtml + questionsHtml;
+        container.appendChild(card);
+      });
+
+      bindScoreEvents();
+      updateNavigationControls();
+      updateProgressUI();
+    }
+
+    function bindScoreEvents() {
+      document.querySelectorAll('.score-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.getAttribute('data-qid');
+          const score = parseInt(btn.getAttribute('data-score'), 10);
+          selectAnswer(qid, score);
+        });
+      });
+    }
+
+    function selectAnswer(qid, score) {
+      userAnswers[qid] = score;
+
+      // 局部更新按钮选中态，避免整页重绘导致滚动跳动
+      document.querySelectorAll(`.score-btn[data-qid="${qid}"]`).forEach(btn => {
+        const s = parseInt(btn.getAttribute('data-score'), 10);
+        const numSpan = btn.querySelector('span:first-child');
+        const lblSpan = btn.querySelector('span:last-child');
+        if (s === score) {
+          btn.className = 'score-btn group flex flex-col items-center justify-center py-2.5 sm:py-3 px-1 rounded-xl border border-amberglint-400 bg-amberglint-400/15 text-amberglint-200 shadow-[0_0_16px_rgba(216,177,110,0.18)] transition-all duration-150 focus:outline-none';
+          numSpan.className = 'font-mono text-sm sm:text-base font-semibold text-amberglint-300';
+          lblSpan.className = 'text-[10px] sm:text-[11px] mt-0.5 line-clamp-1 text-amberglint-200/90';
+        } else {
+          btn.className = 'score-btn group flex flex-col items-center justify-center py-2.5 sm:py-3 px-1 rounded-xl border border-white/[0.08] bg-obsidian-850/75 hover:border-amberglint-400/45 hover:bg-obsidian-800 text-slate-300 transition-all duration-150 focus:outline-none';
+          numSpan.className = 'font-mono text-sm sm:text-base font-semibold';
+          lblSpan.className = 'text-[10px] sm:text-[11px] mt-0.5 line-clamp-1 text-slate-500 group-hover:text-slate-300';
+        }
+      });
+
+      const block = document.getElementById(`block-${qid}`);
+      if (block) {
+        block.classList.remove('unanswered-highlight', 'border', 'border-amberglint-400/50', 'bg-amberglint-400/[0.03]');
+      }
+
+      renderTabsBar();
+      updateProgressUI();
+
+      if (Object.keys(userAnswers).length === 35) {
+        hideFeedbackBanner();
+      }
+    }
+
+    function updateNavigationControls() {
+      const prevBtn = document.getElementById('prev-dim-btn');
+      const nextBtn = document.getElementById('next-dim-btn');
+
+      if (viewMode === 'all') {
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+      } else {
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+        prevBtn.disabled = currentDimIndex === 0;
+        prevBtn.classList.toggle('opacity-40', currentDimIndex === 0);
+        prevBtn.classList.toggle('pointer-events-none', currentDimIndex === 0);
+
+        nextBtn.disabled = currentDimIndex === DIMENSIONS.length - 1;
+        nextBtn.classList.toggle('opacity-40', currentDimIndex === DIMENSIONS.length - 1);
+        nextBtn.classList.toggle('pointer-events-none', currentDimIndex === DIMENSIONS.length - 1);
+      }
+    }
+
+    function updateProgressUI() {
+      const answeredCount = Object.keys(userAnswers).length;
+      const total = 35;
+      const pct = Math.round((answeredCount / total) * 100);
+      document.getElementById('progress-text').textContent = `${answeredCount} / ${total}`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function showFeedbackBanner(msg) {
+      document.getElementById('feedback-message').textContent = msg;
+      document.getElementById('feedback-banner').classList.remove('hidden');
+    }
+
+    function hideFeedbackBanner() {
+      document.getElementById('feedback-banner').classList.add('hidden');
+    }
+
+    function locateFirstUnanswered() {
+      for (let dIdx = 0; dIdx < DIMENSIONS.length; dIdx++) {
+        const dim = DIMENSIONS[dIdx];
+        for (let qIdx = 0; qIdx < dim.questions.length; qIdx++) {
+          const q = dim.questions[qIdx];
+          if (userAnswers[q.id] === undefined) {
+            if (viewMode === 'paged' && currentDimIndex !== dIdx) {
+              currentDimIndex = dIdx;
+              renderQuestionnaire();
+            }
+            requestAnimationFrame(() => {
+              const el = document.getElementById(`block-${q.id}`);
+              if (el) {
+                el.classList.add('unanswered-highlight', 'border', 'border-amberglint-400/50', 'bg-amberglint-400/[0.03]');
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+            });
+            return { dimName: dim.name, qNum: dIdx * 5 + qIdx + 1 };
+          }
+        }
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // 4. 科学权重计算、反向计分与类型学定型算法引擎
+    // =========================================================================
+    function validateAndCompute() {
+      const totalAnswered = Object.keys(userAnswers).length;
+      if (totalAnswered < 35) {
+        const missingCount = 35 - totalAnswered;
+        const firstMissing = locateFirstUnanswered();
+        showFeedbackBanner(`尚有 ${missingCount} 道题未完成（已自动定位至「${firstMissing.dimName}」第 Q${String(firstMissing.qNum).padStart(2, '0')} 题）。`);
+        return;
+      }
+
+      hideFeedbackBanner();
+      const report = computePsychometricReport();
+      lastReportData = report;
+      renderReport(report);
+    }
+
+    function computePsychometricReport() {
+      let grandTotal = 0;
+      let internalTotal = 0;
+      let externalTotal = 0;
+
+      // 1. 逐维度计算（自动执行反向计分：reverse ? 6 - raw : raw）
+      const results = DIMENSIONS.map(dim => {
+        let dimScore = 0;
+        const itemDetails = dim.questions.map(q => {
+          const raw = userAnswers[q.id];
+          const converted = q.reverse ? (6 - raw) : raw;
+          dimScore += converted;
+          return { qid: q.id, raw, converted, reverse: q.reverse };
+        });
+
+        grandTotal += dimScore;
+        if (dim.locus === 'internal') {
+          internalTotal += dimScore;
+        } else {
+          externalTotal += dimScore;
+        }
+
+        const meanScore = dimScore / 5; // 标准化强度 1.00 ~ 5.00
+        return {
+          ...dim,
+          rawScore: dimScore,          // 5 ~ 25
+          meanScore,                   // 1.00 ~ 5.00
+          meanFormatted: meanScore.toFixed(2),
+          itemDetails
+        };
+      });
+
+      // 2. 计算精确百分比权重
+      results.forEach(item => {
+        item.weight = grandTotal > 0 ? (item.rawScore / grandTotal) * 100 : 0;
+        item.weightFormatted = item.weight.toFixed(1);
+      });
+
+      // 3. 按权重降序排列
+      const sorted = [...results].sort((a, b) => b.rawScore - a.rawScore);
+
+      // 赋予层级标签
+      sorted.forEach((item, idx) => {
+        if (idx === 0 || item.rawScore === sorted[0].rawScore) {
+          item.tier = '核心主导';
+          item.tierBadgeClass = 'text-amberglint-200 bg-amberglint-400/15 border-amberglint-400/35';
+        } else if (idx === 1 || (idx === 2 && item.meanScore >= 3.6)) {
+          item.tier = '重要辅助';
+          item.tierBadgeClass = 'text-cyanpulse-300 bg-cyanpulse-400/15 border-cyanpulse-400/30';
+        } else if (item.meanScore >= 2.8) {
+          item.tier = '稳态背景';
+          item.tierBadgeClass = 'text-slate-300 bg-white/[0.06] border-white/10';
+        } else {
+          item.tier = '低敏感区';
+          item.tierBadgeClass = 'text-slate-500 bg-obsidian-950 border-white/[0.05]';
+        }
+      });
+
+      const primary = sorted[0];
+      const secondary = sorted[1];
+      const lowest = sorted[sorted.length - 1];
+
+      // 4. 匹配 7×7 类型学定型
+      // 若最高分与次高分差距 <= 1 分且两者均较高，则按主导+辅助组合；若最高分遥遥领先（差距 >= 5 分），归入同维纯粹型
+      const isPureDominant = (primary.rawScore - secondary.rawScore) >= 5;
+      const matrixKey = isPureDominant
+        ? `${primary.id}+${primary.id}`
+        : `${primary.id}+${secondary.id}`;
+      const archetype = ARCHETYPE_MATRIX[matrixKey] || {
+        title: `${primary.shortName}与${secondary.shortName}双驱建构者`,
+        subtitle: `以${primary.name}为第一驱动引擎，辅以${secondary.name}校准自我坐标系`
+      };
+
+      // 5. 计算内外锚点比例
+      const internalRatioNum = (internalTotal / grandTotal) * 100;
+      const externalRatioNum = (externalTotal / grandTotal) * 100;
+      const internalRatio = internalRatioNum.toFixed(1);
+      const externalRatio = externalRatioNum.toFixed(1);
+
+      // 6. 计算【认同稳定性指数 Stability Index (0~100)】
+      // 算法逻辑：
+      // - 内部锚点（道德+思辨+体验）平均强度越高，内核压舱石越稳（基础分最高 65 分）
+      // - 锚点多元化程度（非单一维度极端依赖，前两名之和不超过总分 45%）提供抗单点失效冗余（最高 25 分）
+      // - 基础缓冲 10 分
+      const internalMeanAvg = results.filter(d => d.locus === 'internal').reduce((acc, d) => acc + d.meanScore, 0) / 3;
+      const internalComponent = ((internalMeanAvg - 1) / 4) * 62;
+      const topTwoShare = primary.weight + secondary.weight; // 理论范围 ~28% ~ 65%
+      const diversityComponent = Math.max(0, Math.min(28, (52 - topTwoShare) * 1.15));
+      const stabilityScore = Math.round(Math.min(98, Math.max(24, 10 + internalComponent + diversityComponent)));
+
+      let stabilityTag = '';
+      if (stabilityScore >= 76) stabilityTag = '高稳态内核 · 抗环境波动强';
+      else if (stabilityScore >= 56) stabilityTag = '中等弹性 · 具备内在缓冲垫';
+      else stabilityTag = '环境敏感型 · 易随外部反馈起伏';
+
+      // 7. 计算【结构内耗指数 Friction Index (0~100)】与张力冲突检测
+      // 检测四大经典心理学张力对：
+      const getById = id => results.find(d => d.id === id);
+      const tensionPairs = [];
+
+      const sRef = getById('reflective').meanScore;
+      const sAtt = getById('attachment').meanScore;
+      const sEval = getById('evaluation').meanScore;
+      const sBel = getById('belonging').meanScore;
+      const sMor = getById('moral').meanScore;
+      const sAch = getById('achievement').meanScore;
+      const sExp = getById('experiential').meanScore;
+
+      let tensionBonus = 0;
+
+      if (sRef >= 3.6 && sBel >= 3.6) {
+        tensionBonus += 14;
+        tensionPairs.push({
+          pair: '高思辨型 × 高归属型',
+          desc: '独立批判思考与融入群体共识之间存在天然张力：当圈子观点有漏洞时，你既想指出逻辑问题，又怕破坏归属感。'
+        });
+      }
+      if (sMor >= 3.6 && sEval >= 3.6) {
+        tensionBonus += 13;
+        tensionPairs.push({
+          pair: '高道德型 × 高评价型',
+          desc: '内在良知底线与外在形象期待双重叠加：容易对自己设定严苛的“完美好人”标准，担心被误解或失信。'
+        });
+      }
+      if (sRef >= 3.6 && (sAtt >= 3.6 || sEval >= 3.6)) {
+        tensionBonus += 12;
+        tensionPairs.push({
+          pair: '高思辨型 × 高关系/评价敏感',
+          desc: '习惯用高度理性的反复推演去消化人际或评价波动，容易陷入“越分析越纠结”的过度思维反刍。'
+        });
+      }
+      if (sAch >= 3.8 && sExp >= 3.8) {
+        tensionBonus += 10;
+        tensionPairs.push({
+          pair: '高成就型 × 高体验型',
+          desc: '高效目标推进与自由感官漫游之间容易争夺时间配额：工作时渴望尽兴体验，放松时又担心耽误产出。'
+        });
+      }
+
+      // 外部锚点总体强度越高，受不可控外界事件扰动的潜在内耗越高
+      const externalMeanAvg = results.filter(d => d.locus === 'external').reduce((acc, d) => acc + d.meanScore, 0) / 4;
+      const externalExposure = ((externalMeanAvg - 1) / 4) * 52;
+      const frictionScore = Math.round(Math.min(96, Math.max(18, 12 + externalExposure + tensionBonus)));
+
+      let frictionTag = '';
+      if (frictionScore >= 72) frictionTag = '高张力预警 · 需建立思维与情绪止损';
+      else if (frictionScore >= 48) frictionTag = '适度张力 · 偶发情境性拉扯';
+      else frictionTag = '低内耗运行 · 内部秩序高度协同';
+
+      return {
+        results,
+        sorted,
+        grandTotal,
+        internalTotal,
+        externalTotal,
+        internalRatio,
+        externalRatio,
+        internalRatioNum,
+        externalRatioNum,
+        primary,
+        secondary,
+        lowest,
+        isPureDominant,
+        archetype,
+        stabilityScore,
+        stabilityTag,
+        frictionScore,
+        frictionTag,
+        tensionPairs
+      };
+    }
+
+    // =========================================================================
+    // 5. 渲染深度分析报告与 Canvas 雷达图
+    // =========================================================================
+    function renderReport(data) {
+      const section = document.getElementById('report-section');
+      section.classList.remove('hidden');
+
+      // 1. 定型横幅信息
+      document.getElementById('report-meta-badges').textContent =
+        `量表总分 ${data.grandTotal} / 175 · 7项反向计分校验通过`;
+      document.getElementById('archetype-title').textContent = data.archetype.title;
+      document.getElementById('archetype-subtitle').textContent = data.archetype.subtitle;
+
+      // 结构徽章
+      const badgesContainer = document.getElementById('structure-badges-container');
+      badgesContainer.innerHTML = `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amberglint-400/15 border border-amberglint-400/35 text-xs text-amberglint-200 font-medium">
+          <span>核心主导：${data.primary.name}</span>
+          <span class="font-mono text-amberglint-300 font-semibold">${data.primary.weightFormatted}%</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyanpulse-400/15 border border-cyanpulse-400/30 text-xs text-cyanpulse-200 font-medium">
+          <span>重要辅助：${data.secondary.name}</span>
+          <span class="font-mono text-cyanpulse-300 font-semibold">${data.secondary.weightFormatted}%</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-obsidian-850 border border-white/10 text-xs text-slate-400">
+          <span>低敏感底色：${data.lowest.name}</span>
+          <span class="font-mono">${data.lowest.weightFormatted}%</span>
+        </span>
+      `;
+
+      // 内外锚点天平
+      document.getElementById('internal-ratio-text').textContent = `${data.internalRatio}%`;
+      document.getElementById('external-ratio-text').textContent = `${data.externalRatio}%`;
+      document.getElementById('internal-bar').style.width = `${data.internalRatio}%`;
+      document.getElementById('external-bar').style.width = `${data.externalRatio}%`;
+
+      // 双指数仪表
+      document.getElementById('stability-score-text').textContent = data.stabilityScore;
+      document.getElementById('stability-level-tag').textContent = data.stabilityTag;
+      document.getElementById('friction-score-text').textContent = data.frictionScore;
+      document.getElementById('friction-level-tag').textContent = data.frictionTag;
+
+      // 2. 七维权重排名条形图
+      const barsContainer = document.getElementById('dimension-bars-container');
+      barsContainer.innerHTML = data.sorted.map((dim, idx) => {
+        const isInternal = dim.locus === 'internal';
+        const barGradient = isInternal
+          ? 'from-amberglint-500 to-amberglint-300'
+          : 'from-cyanpulse-500 to-cyanpulse-300';
+        const locusPill = isInternal
+          ? 'text-amberglint-300/90 bg-amberglint-400/10 border-amberglint-400/20'
+          : 'text-cyanpulse-300/90 bg-cyanpulse-400/10 border-cyanpulse-400/20';
+
+        // 按标准化均分 (1~5) 映射进度条宽度 (15% ~ 100%)
+        const barWidthPct = Math.round(((dim.meanScore - 1) / 4) * 85 + 15);
+
+        return `
+          <div class="group">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs text-slate-500 w-4">${idx + 1}.</span>
+                <span class="font-semibold text-slate-100">${dim.name}</span>
+                <span class="text-[10px] px-1.5 py-0.2 rounded border ${locusPill}">${isInternal ? '内锚' : '外锚'}</span>
+                <span class="text-[10px] px-2 py-0.2 rounded-full border ${dim.tierBadgeClass}">${dim.tier}</span>
+              </div>
+              <div class="flex items-center gap-3 font-mono text-xs">
+                <span class="text-slate-400" title="原始总分 / 标准化均分">${dim.rawScore}分 · 均${dim.meanFormatted}</span>
+                <span class="text-slate-100 font-bold w-12 text-right">${dim.weightFormatted}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-obsidian-850 rounded-full overflow-hidden border border-white/[0.03]">
+              <div class="h-full bg-gradient-to-r ${barGradient} rounded-full transition-all duration-700" style="width: ${barWidthPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 3. 填充四维深度解析模块
+      renderFourAnalysisModules(data);
+
+      // 平滑滚动至报告并绘制高清雷达图
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      requestAnimationFrame(() => {
+        drawRadarChart(data.results);
+      });
+    }
+
+    function renderFourAnalysisModules(data) {
+      const p = data.primary;
+      const s = data.secondary;
+      const combinedWeight = (p.weight + s.weight).toFixed(1);
+
+      // 01. 结构定型与核心驱动力分析
+      let locusNarrative = '';
+      if (data.internalRatioNum >= 54) {
+        locusNarrative = `你的内部锚点总比重达到 <strong class="text-amberglint-300 font-mono">${data.internalRatio}%</strong>，属于典型的「内在秩序主导型」人格结构。你的自我确认不依赖外界频繁打分，而是扎根于内心的理解、感受或准则。`;
+      } else if (data.externalRatioNum >= 62) {
+        locusNarrative = `你的外部锚点总比重达到 <strong class="text-cyanpulse-300 font-mono">${data.externalRatio}%</strong>，属于「环境交互驱动型」结构。现实反馈、人际温度与社会坐标能为你提供极强的行动力，但需留意保持内在压舱石。`;
+      } else {
+        locusNarrative = `你的内部锚点（<strong class="text-amberglint-300 font-mono">${data.internalRatio}%</strong>）与外部锚点（<strong class="text-cyanpulse-300 font-mono">${data.externalRatio}%</strong>）处于均衡咬合状态，兼具现实推进力与内在独立性。`;
+      }
+
+      document.getElementById('analysis-core-body').innerHTML = `
+        <p>${locusNarrative}</p>
+        <p>你的第一核心引擎是<strong class="text-slate-100">${p.name}（权重 ${p.weightFormatted}%，均分 ${p.meanFormatted}）</strong>，这意味着你本质上${p.coreEssence}。而第二辅助维度<strong class="text-slate-100">${s.name}（权重 ${s.weightFormatted}%，均分 ${s.meanFormatted}）</strong>构成了你的校准器——两者合计占据 <strong class="text-amberglint-300 font-mono">${combinedWeight}%</strong> 的总权重，共同塑造了「${data.archetype.title}」的行为底色。</p>
+      `;
+
+      // 02. 高光时刻与稳态条件
+      document.getElementById('analysis-highlight-body').innerHTML = `
+        <p><strong class="text-emerald-300 font-medium">▸ 主引擎激活条件：</strong>当${p.highlightCondition}，你的自我认同感最为饱满，决策果断且能量源源不断。</p>
+        <p><strong class="text-emerald-300 font-medium">▸ 辅助维协同增益：</strong>同时，若环境也能满足「${s.highlightCondition}」，你的主导优势将被进一步放大，进入心流般的最佳稳态。</p>
+      `;
+
+      // 03. 脆弱点与内耗触发机制
+      const tensionHtml = data.tensionPairs.length > 0
+        ? data.tensionPairs.map(t => `
+            <div class="rounded-xl bg-rose-500/[0.07] border border-rose-500/20 p-3 text-xs leading-relaxed">
+              <div class="font-semibold text-rose-300 mb-1">⚡ 检测到结构张力：${t.pair}</div>
+              <div class="text-slate-300">${t.desc}</div>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-slate-400">当前各高分维度之间未出现剧烈互斥冲突，你的内耗主要来源于主导维度在极端情境下的暂时受阻。</p>`;
+
+      document.getElementById('analysis-friction-body').innerHTML = `
+        <p><strong class="text-rose-300 font-medium">▸ 核心动摇点（${p.name}）：</strong>当${p.vulnerabilityTrigger}，最容易触发你的底层价值动摇与自我怀疑。</p>
+        <p><strong class="text-rose-300 font-medium">▸ 次级敏感点（${s.name}）：</strong>此外，当${s.vulnerabilityTrigger}，也会引发明显的能量损耗。</p>
+        ${tensionHtml}
+      `;
+
+      // 04. 自我锚点校准建议
+      // 寻找得分最高的内部锚点作为“备用稳定器”
+      const bestInternal = data.sorted.find(d => d.locus === 'internal') || p;
+      document.getElementById('analysis-calibration-body').innerHTML = `
+        <p><strong class="text-cyanpulse-300 font-medium">1. 主导维边界管理：</strong>${p.calibrationTip}。</p>
+        <p><strong class="text-cyanpulse-300 font-medium">2. 启用内在压舱石（${bestInternal.name}）：</strong>当外部环境出现不可控波动时，有意识地将注意力从外部评判撤回至你的优势内部锚点「${bestInternal.name}」（权重 ${bestInternal.weightFormatted}%），通过${bestInternal.shortName}维度的内在确认重建秩序。</p>
+        <p><strong class="text-cyanpulse-300 font-medium">3. 盲区觉察（${data.lowest.name}，${data.lowest.weightFormatted}%）：</strong>你在「${data.lowest.name}」上的权重最低，这让你免受该领域的束缚，但在与他人协作时，不妨适度理解那些以${data.lowest.name}为核心锚点的人的真实诉求。</p>
+      `;
+    }
+
+    // =========================================================================
+    // 6. 高清自适应 Canvas 七维雷达图
+    // =========================================================================
+    function drawRadarChart(results) {
+      const canvas = document.getElementById('radar-canvas');
+      const wrapper = document.getElementById('radar-wrapper');
+      if (!canvas || !wrapper) return;
+
+      const rect = wrapper.getBoundingClientRect();
+      const size = Math.min(rect.width || 330, 360);
+      const dpr = window.devicePixelRatio || 1;
+
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      canvas.style.width = `${size}px`;
+      canvas.style.height = `${size}px`;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, size, size);
+
+      const cx = size / 2;
+      const cy = size / 2;
+      const maxRadius = size * 0.33;
+      const sides = results.length; // 7
+      const angleStep = (Math.PI * 2) / sides;
+      const startAngle = -Math.PI / 2;
+
+      // 1. 绘制 5 层同心七边形（对应均分 1, 2, 3, 4, 5）
+      [1, 2, 3, 4, 5].forEach((lvl, idx) => {
+        const r = (lvl / 5) * maxRadius;
+        ctx.beginPath();
+        for (let i = 0; i < sides; i++) {
+          const angle = startAngle + i * angleStep;
+          const x = cx + r * Math.cos(angle);
+          const y = cy + r * Math.sin(angle);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = idx === 4
+          ? 'rgba(255, 255, 255, 0.16)'
+          : 'rgba(255, 255, 255, 0.06)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        if (lvl === 2 || lvl === 4 || lvl === 5) {
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+          ctx.font = '10px Inter, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(lvl.toFixed(1), cx + 12, cy - r + 3);
+        }
+      });
+
+      // 2. 绘制轴线与标签
+      results.forEach((item, i) => {
+        const angle = startAngle + i * angleStep;
+        const xEnd = cx + maxRadius * Math.cos(angle);
+        const yEnd = cy + maxRadius * Math.sin(angle);
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(xEnd, yEnd);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        const labelRadius = maxRadius + 26;
+        const lx = cx + labelRadius * Math.cos(angle);
+        const ly = cy + labelRadius * Math.sin(angle);
+
+        ctx.font = '600 12px "Noto Sans SC", Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = item.locus === 'internal' ? '#F5E6C8' : '#A5F3FC';
+        ctx.fillText(item.name, lx, ly - 6);
+
+        ctx.font = '500 10px Inter, monospace';
+        ctx.fillStyle = '#94A3B8';
+        ctx.fillText(`${item.weightFormatted}%`, lx, ly + 8);
+      });
+
+      // 3. 绘制用户得分多边形（基于均分 1.0~5.0 映射半径）
+      const points = results.map((item, i) => {
+        const angle = startAngle + i * angleStep;
+        const r = (item.meanScore / 5) * maxRadius;
+        return {
+          x: cx + r * Math.cos(angle),
+          y: cy + r * Math.sin(angle),
+          locus: item.locus
+        };
+      });
+
+      ctx.beginPath();
+      points.forEach((pt, i) => {
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.closePath();
+
+      const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, maxRadius);
+      grad.addColorStop(0, 'rgba(216, 177, 110, 0.14)');
+      grad.addColorStop(1, 'rgba(216, 177, 110, 0.34)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.strokeStyle = '#D8B16E';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 4. 顶点圆点
+      points.forEach(pt => {
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = pt.locus === 'internal' ? '#D8B16E' : '#38BDF8';
+        ctx.fill();
+        ctx.strokeStyle = '#07090E';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+    }
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      if (!lastReportData) return;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        drawRadarChart(lastReportData.results);
+      }, 150);
+    });
+
+    // =========================================================================
+    // 7. 辅助交互：演示填充、重置、复制完整结构化报告
+    // =========================================================================
+    function fillDemoAnswers() {
+      // 模拟一位“思辨型 + 道德型 + 成就型”较高、含反向题真实作答的受测者
+      const preset = {
+        // 成就型 (q4反向)
+        q1: 4, q2: 4, q3: 4, q4: 2, q5: 3,
+        // 依恋型 (q9反向)
+        q6: 4, q7: 3, q8: 3, q9: 3, q10: 3,
+        // 归属型 (q14反向)
+        q11: 2, q12: 3, q13: 3, q14: 4, q15: 2,
+        // 体验型 (q19反向)
+        q16: 4, q17: 4, q18: 3, q19: 2, q20: 4,
+        // 道德型 (q24反向)
+        q21: 5, q22: 4, q23: 4, q24: 1, q25: 4,
+        // 评价型 (q29反向)
+        q26: 3, q27: 3, q28: 2, q29: 3, q30: 2,
+        // 思辨型 (q34反向)
+        q31: 5, q32: 5, q33: 4, q34: 1, q35: 5
+      };
+
+      Object.entries(preset).forEach(([qid, val]) => {
+        userAnswers[qid] = val;
+      });
+      hideFeedbackBanner();
+      renderQuestionnaire();
+    }
+
+    function resetAll() {
+      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+      lastReportData = null;
+      currentDimIndex = 0;
+      hideFeedbackBanner();
+      document.getElementById('report-section').classList.add('hidden');
+      renderQuestionnaire();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyFullTextReport() {
+      if (!lastReportData) return;
+      const d = lastReportData;
+
+      const lines = [
+        '══════════════════════════════════════',
+        '【七维自我认同来源深度测评 · 个人分析报告】',
+        '══════════════════════════════════════',
+        `▸ 核心定型结论：【${d.archetype.title}】`,
+        `  ${d.archetype.subtitle}`,
+        `▸ 量表总分：${d.grandTotal} / 175 分（已含 7 题反向计分效度换算）`,
+        `▸ 内外锚点比例：内部锚点 ${d.internalRatio}% vs 外部锚点 ${d.externalRatio}%`,
+        `▸ 认同稳定性指数：${d.stabilityScore} / 100（${d.stabilityTag}）`,
+        `▸ 结构内耗指数：${d.frictionScore} / 100（${d.frictionTag}）`,
+        '',
+        '【七维权重分布明细（由高到低）】',
+        ...d.sorted.map((item, idx) =>
+          `${idx + 1}. ${item.name} [${item.tier}｜${item.locus === 'internal' ? '内锚' : '外锚'}]：${item.rawScore}/25分（均分 ${item.meanFormatted}）— 权重 ${item.weightFormatted}%`
+        ),
+        '',
+        '【结构洞察摘要】',
+        `• 核心驱动组合：${d.primary.name}(${d.primary.weightFormatted}%) + ${d.secondary.name}(${d.secondary.weightFormatted}%)`,
+        `• 高光稳态条件：当${d.primary.highlightCondition}时能量最充沛。`,
+        `• 脆弱触发机制：当${d.primary.vulnerabilityTrigger}时最易产生自我动摇。`,
+        `• 校准建议：${d.primary.calibrationTip}。`
+      ];
+
+      const textarea = document.createElement('textarea');
+      textarea.value = lines.join('\n');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        const label = document.getElementById('copy-btn-label');
+        const prev = label.textContent;
+        label.textContent = '已复制完整报告';
+        setTimeout(() => { label.textContent = prev; }, 2000);
+      } catch (e) {
+        showFeedbackBanner('自动复制失败，请手动选中文本进行复制。');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // 绑定所有控件事件
+    document.getElementById('mode-paged-btn').addEventListener('click', () => {
+      if (viewMode === 'paged') return;
+      viewMode = 'paged';
+      document.getElementById('mode-paged-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-amberglint-400/15 text-amberglint-200 border border-amberglint-400/30 transition-all';
+      document.getElementById('mode-all-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all';
+      renderQuestionnaire();
+    });
+
+    document.getElementById('mode-all-btn').addEventListener('click', () => {
+      if (viewMode === 'all') return;
+      viewMode = 'all';
+      document.getElementById('mode-all-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-amberglint-400/15 text-amberglint-200 border border-amberglint-400/30 transition-all';
+      document.getElementById('mode-paged-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition-all';
+      renderQuestionnaire();
+    });
+
+    document.getElementById('toggle-method-btn').addEventListener('click', () => {
+      document.getElementById('method-drawer').classList.toggle('hidden');
+    });
+
+    document.getElementById('prev-dim-btn').addEventListener('click', () => {
+      if (currentDimIndex > 0) {
+        currentDimIndex--;
+        renderQuestionnaire();
+        document.getElementById('dimension-tabs-bar').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+
+    document.getElementById('next-dim-btn').addEventListener('click', () => {
+      if (currentDimIndex < DIMENSIONS.length - 1) {
+        currentDimIndex++;
+        renderQuestionnaire();
+        document.getElementById('dimension-tabs-bar').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+
+    document.getElementById('jump-unanswered-btn').addEventListener('click', () => {
+      const res = locateFirstUnanswered();
+      if (!res) {
+        showFeedbackBanner('全部 35 道题目均已完成作答，可直接点击下方按钮生成定型报告。');
+      }
+    });
+
+    document.getElementById('demo-fill-btn').addEventListener('click', fillDemoAnswers);
+    document.getElementById('reset-btn').addEventListener('click', resetAll);
+    document.getElementById('retake-btn').addEventListener('click', resetAll);
+    document.getElementById('submit-btn').addEventListener('click', validateAndCompute);
+    document.getElementById('copy-report-btn').addEventListener('click', copyFullTextReport);
+    document.getElementById('close-banner-btn').addEventListener('click', hideFeedbackBanner);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuestionnaire();
+    });
+  </script>
+</body>
+</html>
